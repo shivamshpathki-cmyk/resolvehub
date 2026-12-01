@@ -2,7 +2,7 @@
 
 ## Thirty seconds
 
-ResolveHub connects help desk reports with engineering investigation and QA sign-off. In the public demo, you can group related VPN reports, compare an API error with a fictional deployment, and see why the server blocks resolution until the required checks have evidence. I used AI assistance to build the project and use the repository tests to explain which behaviors were verified.
+ResolveHub connects help desk reports with engineering investigation and QA sign-off. In the public demo, you can group related VPN reports, compare an API error with a fictional deployment, and see why the server blocks resolution until the required checks have evidence. Reopening a ticket keeps the original evidence and starts a fresh checklist.
 
 ## Two minutes
 
@@ -10,7 +10,7 @@ Start with a keyboard user who cannot leave a filter panel. Show the incident, i
 
 ## Five-minute demonstration
 
-Use the five numbered scenarios in README.md. For a technical interviewer, open /docs and the lifecycle test after demonstrating the QA gate. For a recruiter, spend the time on the accessibility incident and the visible result of reopening it. Show an actual commit or CI run if asked about your engineering process.
+Use the five numbered scenarios in README.md. For a technical interviewer, open /docs and the lifecycle test after demonstrating the QA gate. For a short walkthrough, show the accessibility incident and what changes when you reopen it. Show an actual commit or CI run if asked about your engineering process.
 
 ## Questions and answers
 
@@ -18,7 +18,7 @@ Use the five numbered scenarios in README.md. For a technical interviewer, open 
 | ---: | --- | --- |
 | 1 | What user problem did you choose? | Support can close an incident after a plausible fix without showing that the original workflow works. ResolveHub attaches verification and evidence to the transition. |
 | 2 | What does an employee see? | Own reports, their history and the knowledge catalog. Engineer actions and cross-user reports are checked by the server. |
-| 3 | How can a recruiter try destructive-looking actions safely? | Each visitor receives a bounded, expiring demo workspace. A demo session's token resolves to its own database rows. |
+| 3 | What happens when two visitors edit the same sample ticket? | Each visitor receives a bounded, expiring demo workspace. A demo session's token resolves to its own database rows. |
 | 4 | What is a React component here? | The incident table takes report data and produces rows and buttons. Updating state causes React to render the new view. |
 | 5 | What is a hook used for? | useState holds the active ticket and filter. useEffect loads the workspace and synchronizes native dialog state. |
 | 6 | Why use TypeScript? | It checks component props, event handlers and browser APIs at build time. Loosely typed API payloads are an area to strengthen. |

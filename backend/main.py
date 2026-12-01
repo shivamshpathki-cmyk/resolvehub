@@ -241,7 +241,7 @@ def landing():
 
 
 @app.get("/demo", include_in_schema=False)
-def recruit():
+def demo_workspace():
     return FileResponse(ROOT / "dist/client/demo.html")
 
 

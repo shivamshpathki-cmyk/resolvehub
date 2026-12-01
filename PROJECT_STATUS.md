@@ -1,10 +1,10 @@
 # Project status · December 1, 2026
 
-**Working release:** recruiter demo deployed publicly, portable PostgreSQL edition published and tested in CI. The original implementation brief contains additional enterprise capabilities. This is a portfolio release with the boundaries below.
+The public workspace runs on D1. The portable PostgreSQL edition is available in this repository and tested in CI.
 
 | Area | Implemented | Remaining |
 | --- | --- | --- |
-| Public deployment | HTTPS Worker with persistent D1 storage, isolated 24-hour recruiter sessions, public source repository | Managed hosting for the FastAPI/PostgreSQL edition requires account authorization. |
+| Public deployment | HTTPS Worker with persistent D1 storage, isolated 24-hour demo sessions, public source repository | Managed hosting for the FastAPI/PostgreSQL edition requires account authorization. |
 | Team access | Portable login, employee/engineer/admin roles, admin provisioning, member list and account audit | Recovery, role reassignment and external identity provider integration. No administrative credentials in the public demo. |
 | Ticket workflow | Eight statuses, assignment, priority and severity at creation, SLA timestamps, activity, comments, related parents, reopening, CSV, sorting and pagination | Configurable SLA policy editor, file attachments and durable notifications. |
 | Intelligence | Explainable keyword baseline, article references, human review and reasons, timed same-service grouping, deployment investigation | Validated semantic incident clustering, deep model evaluation, representative held-out labels and automated QA execution. |

@@ -2,7 +2,7 @@
 
 ## Start with an observation
 
-Open the recruiter demo. The queue contains seven fictional reports. Create an eighth, reload, and inspect the queue again. Open a separate private window. Each session's database rows have a different owner key. The browser keeps the session identifier in a cookie and the durable report lives on the server. This is a practical explanation of frontend state versus persistence.
+Open the demo workspace. The queue contains seven fictional reports. Create an eighth, reload, and inspect the queue again. Open a separate private window. Each session's database rows have a different owner key. The browser keeps the session identifier in a cookie and the durable report lives on the server. This is a practical explanation of frontend state versus persistence.
 
 ## From form to record
 

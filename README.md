@@ -2,13 +2,13 @@
 
 [![ResolveHub quality checks](https://github.com/shivamshpathki-cmyk/resolvehub/actions/workflows/ci.yml/badge.svg)](https://github.com/shivamshpathki-cmyk/resolvehub/actions/workflows/ci.yml)
 
-**From reporting problems to preventing them.** ResolveHub is an AI-assisted personal engineering project that brings a support report, investigation evidence, release history and QA sign-off into one workflow.
+ResolveHub tracks IT incidents from the first report through verification. Each ticket keeps the symptoms, related reports, investigation notes and checks used to confirm the fix.
 
-[Recruiter demo](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site/demo) · [Public site](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site) · [Swagger](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site/docs) · [Database readiness](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site/api/ready)
+[Open workspace](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site/demo) · [Public site](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site) · [Swagger](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site/docs) · [Database readiness](https://resolvehub-incident-desk.shivamshpathki.chatgpt.site/api/ready)
 
 ![ResolveHub incident dashboard with seven fictional reports and service activity](docs/screenshots/resolvehub-overview.jpg)
 
-## A five-minute recruiter walkthrough
+## A five-minute incident walkthrough
 
 1. Open **Incidents** and select **VPN disconnects after client update**. Inspect the matched keyword, article, priority and related reports. Link a child report to a parent. The individual tickets keep their own histories.
 2. Open **Deployments** and compare the fictional Checkout API release with the HTTP 500 incident. Shared service and a short time interval give the engineer a lead. Use **Refresh GitHub activity** to inspect actual public repository records separately.
@@ -24,7 +24,7 @@ With Node 24, run `npm ci`, then `npm run build` and `npm run dev`. Open `http:/
 
 | Edition | Web and API | Storage | Access |
 | --- | --- | --- | --- |
-| Public recruiter deployment | React/TypeScript, JavaScript Worker, same-origin REST | D1 | Isolated employee or engineer demo |
+| Public deployment | React/TypeScript, JavaScript Worker, same-origin REST | D1 | Isolated employee or engineer demo |
 | Portable team deployment | Same React client, FastAPI/Pydantic, shared decision functions | PostgreSQL, SQLAlchemy, Alembic | Demo sessions and provisioned employee, engineer and administrator accounts |
 | Local frontend development | Same compiled Worker with Node HTTP adapter | SQLite | Demo sessions |
 

@@ -2,7 +2,7 @@
 
 ## Project description
 
-ResolveHub is an AI-assisted personal engineering project that connects incident triage, release investigation and evidence-based QA sign-off. Recruiters can use an isolated public workspace with fictional technical reports. The source includes a React/TypeScript client, a deployed Worker/D1 edition and a portable FastAPI/PostgreSQL edition.
+ResolveHub lets support engineers link recurring incidents, check recent deployments and document how they verified a fix. The public workspace includes fictional reports that anyone can investigate. The source includes a React/TypeScript client, a deployed Worker/D1 edition and a portable FastAPI/PostgreSQL edition.
 
 ## Resume bullets
 
@@ -23,7 +23,7 @@ ResolveHub is an AI-assisted personal engineering project that connects incident
 
 ## LinkedIn announcement draft
 
-I built ResolveHub, an AI-assisted personal engineering project inspired by a question from support and QA work: what evidence should a team have before it marks an incident resolved?
+What should a support engineer check before closing a ticket? That question shaped how I built ResolveHub.
 
 In the public demo, you can investigate a keyboard-accessibility regression, review the evidence behind a troubleshooting suggestion and try to close the ticket before verification. The server enforces the checks, and reopening the incident starts a fresh verification cycle. You can also explore related VPN reports and compare service incidents with deployment timing.
 
@@ -31,6 +31,6 @@ The public demo uses fictional data and a transparent rule-based assistant. The 
 
 ## GitHub metadata
 
-Description: Incident intelligence and QA verification workspace with an isolated recruiter demo, explainable triage and a portable PostgreSQL backend.
+Description: Incident intelligence and QA verification workspace with an isolated demo workspace, explainable triage and a portable PostgreSQL backend.
 
 Suggested topics: incident-management, fastapi, postgresql, react, typescript, accessibility, playwright, github-actions, quality-assurance.

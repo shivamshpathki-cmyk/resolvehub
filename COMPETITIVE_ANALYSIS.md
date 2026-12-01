@@ -14,7 +14,7 @@ Reviewed December 1, 2026. The comparison uses specific vendor-documented workfl
 
 ## Target users and value
 
-An employee needs a short way to report a symptom and check progress. A support engineer needs past reports and a source for recommended steps. A QA reviewer needs evidence that the affected workflow works again, particularly when a ticket describes keyboard access or another user-specific failure. A recruiter needs a bounded, repeatable scenario they can inspect without an account or private data.
+An employee needs a short way to report a symptom and check progress. A support engineer needs past reports and a source for recommended steps. A QA reviewer needs evidence that the affected workflow works again, particularly when a ticket describes keyboard access or another user-specific failure. Visitors can try the same workflow using fictional tickets in their own session.
 
 ResolveHub's design connects the original report, candidate explanation, review decision, and recovery check in one inspectable record. For example, an HTTP 500 following a release supplies a reason to inspect migration logs. A successful retest on the affected endpoint supplies different evidence that the user can complete the operation again. Keeping both records helps a reviewer explain why the team investigated the release and why it later closed the ticket. Repeated reports can then inform a regression test or knowledge article.
 

@@ -1,1 +1,44 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/icon.svg"><title>ResolveHub · Incident intelligence</title><link rel="stylesheet" href="/app.css"></head><body class="landing"><a class="skip" href="#main">Skip to content</a><header><a href="/" class="brand"><b class="mark">R</b>ResolveHub</a><nav aria-label="Public pages"><a href="#features">Features</a><a href="/docs">API docs</a><a href="https://github.com/shivamshpathki-cmyk/resolvehub">GitHub</a></nav></header><main id="main"><section class="hero"><div><p class="eyebrow">IT SUPPORT &amp; INCIDENT INTELLIGENCE</p><h1>From reporting problems to preventing them.</h1><p>Investigate a service disruption, connect related reports and verify a fix with evidence. Explore an isolated workspace built with fictional incidents.</p><a class="primary cta" href="/demo">Open recruiter demo</a></div><div class="casecard"><small>DEMO SCENARIO · RH-1040</small><h2>Keyboard focus gets stuck in filters</h2><span class="pill gold">Pending verification</span><ol><li><strong>Report</strong> A keyboard user cannot leave the filter panel.</li><li><strong>Investigate</strong> Review the focus-management article and record a hypothesis.</li><li><strong>Verify</strong> Test the complete keyboard path and document where focus returns.</li></ol></div></section><section id="features"><h2>Inside the workspace</h2><div class="cards"><article class="panel"><h3>Incident correlation</h3><p>Group similar reports after reviewing the service, timing and symptoms.</p></article><article class="panel"><h3>Evidence-based triage</h3><p>Inspect the keywords and article behind each fallback suggestion. Record a reason to accept or reject it.</p></article><article class="panel"><h3>Verified resolution</h3><p>Attach evidence to required checks. Reopening a ticket requires fresh verification.</p></article></div></section><section><h2>About ResolveHub</h2><p>An AI-assisted personal engineering project for support, QA and reliability workflows. The public demo uses React, TypeScript, a JavaScript Worker and D1. A portable FastAPI and PostgreSQL implementation is included in the repository.</p></section></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track IT incidents, review related reports and record the checks that confirm a fix.">
+  <link rel="icon" href="/icon.svg">
+  <title>ResolveHub · IT incident workspace</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body class="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a href="/" class="brand"><b class="mark">R</b>ResolveHub</a>
+    <nav aria-label="Public pages"><a href="#features">Features</a><a href="/docs">API docs</a><a href="https://github.com/shivamshpathki-cmyk/resolvehub">GitHub</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div>
+        <h1>IT incident workspace</h1>
+        <p>When three people report a dropped VPN connection, link their tickets and investigate the shared symptoms. Record what you tested before you close the incident.</p>
+        <a class="primary cta" href="/demo">Open workspace</a>
+        <p><small>Starts a private session with seven sample tickets.</small></p>
+      </div>
+      <article class="casecard">
+        <small>SAMPLE TICKET · RH-1040</small>
+        <h2>Keyboard focus gets stuck in filters</h2>
+        <span class="pill gold">Pending verification</span>
+        <p>“I can open the filters with my keyboard, but I can’t get back to the incident list.”</p>
+        <h3>Checks before closing</h3>
+        <ol><li>Reach every filter using the keyboard.</li><li>Close the panel and confirm focus returns to the button that opened it.</li></ol>
+      </article>
+    </section>
+    <section id="features">
+      <h2>Working an incident</h2>
+      <div class="cards">
+        <article class="panel"><h3>Find related reports</h3><p>Compare tickets from the same service. Link them when the symptoms line up, and keep each person’s report for follow-up.</p></article>
+        <article class="panel"><h3>Check recent releases</h3><p>If checkout starts returning errors, see what shipped beforehand. Record the release as a lead while you investigate.</p></article>
+        <article class="panel"><h3>Verify the fix</h3><p>Record a result for each required check. If the problem returns, reopen the ticket. The earlier results stay in its history.</p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
