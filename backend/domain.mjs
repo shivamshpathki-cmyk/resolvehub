@@ -39,8 +39,8 @@ export function seed(now){
 }
 export function related(t,rows){return rows.filter(x=>x.id!==t.id&&x.service===t.service&&x.service!=='Unassigned service'&&Math.abs(x.created-t.created)<=7*86400000).map(x=>x.id)}
 export function releases(now){return [{id:'release-42',name:'Checkout API v2.8.1',service:'Checkout API',at:now-64*60000,status:'Success',simulated:true},{id:'release-41',name:'Remote client v4.2',service:'Remote access',at:now-110*60000,status:'Success',simulated:true}]}
-export function mutate(t,cmd,rows,role,now){
- const actor=role==='employee'?'Demo employee':'Demo engineer';
+export function mutate(t,cmd,rows,role,now,identity){
+ const actor=identity||(role==='employee'?'Demo employee':'Demo engineer');
  if(role==='employee'&&!['comment','confirm','reopen'].includes(cmd.action))throw new Problem(403,'Engineer access required.');
  let note='';
  switch(cmd.action){

@@ -1,4 +1,5 @@
 import {seed,ticket,mutate,Problem,clean,catalog,releases,evaluate,related} from './domain.mjs';
+import {repositoryActivity} from './github.mjs';
 const day=86400000;
 const json=(data,status=200,headers={})=>Response.json(data,{status,headers:{'cache-control':'no-store',...headers}});
 const digest=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))),n=>n.toString(16).padStart(2,'0')).join('');
@@ -37,6 +38,7 @@ export async function api(req,env){
  return json({role},201,{'set-cookie':'rh='+key+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400'+(u.protocol==='https:'?'; Secure':'')});
  }
  if(!session)throw new Problem(401,'Start a demo session.');
+ if(p==='/api/github/activity'&&!post){if(session.role!=='engineer')throw new Problem(403,'Engineer access required.');return json(await repositoryActivity())}
  if(p==='/api/logout'&&post){await db.prepare('DELETE FROM sessions WHERE id=?').bind(sid).run();return json({ended:true},200,{'set-cookie':'rh=; Max-Age=0; Path=/; HttpOnly; SameSite=Strict'})}
  const records=(await db.prepare('SELECT data,version FROM tickets WHERE sid=? ORDER BY id').bind(sid).all()).results.map(r=>({...JSON.parse(r.data),version:r.version}));
  const visible=records.filter(t=>session.role==='engineer'||t.reporter==='Demo employee');

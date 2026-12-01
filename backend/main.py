@@ -15,9 +15,15 @@ from pydantic import BaseModel, Field, StringConstraints
 from typing_extensions import Annotated
 from sqlalchemy import create_engine, text
 
+from backend.rag import router as rag_router, enabled as rag_enabled
+from backend.accounts import TEAM, router as accounts_router
+
+
 ROOT = Path(__file__).resolve().parents[1]
 engine = create_engine(os.environ["DATABASE_URL"], pool_pre_ping=True)
 app = FastAPI(title="ResolveHub", version="0.1.0")
+app.include_router(accounts_router)
+app.include_router(rag_router)
 DAY = 86_400_000
 
 
@@ -49,11 +55,19 @@ def require(conn, req):
     return s
 
 
+def workspace_id(s):
+    return TEAM if s.get("account_name") else s["id"]
+
+
+def actor(s):
+    return s.get("account_name") or "Demo "+s["role"]
+
+
 def visible(conn, s):
     records = conn.execute(text("SELECT version,data FROM tickets WHERE sid=:s ORDER BY id"),
-                           {"s": s["id"]}).mappings()
+                           {"s": workspace_id(s)}).mappings()
     rows = [dict(json.loads(r["data"]), version=r["version"]) for r in records]
-    return [r for r in rows if s["role"] == "engineer" or r["reporter"] == "Demo employee"]
+    return [r for r in rows if s["role"] != "employee" or r["reporter"] == actor(s)]
 
 
 def insert(conn, sid, record):
@@ -143,18 +157,21 @@ def logout(req: Request, response: Response):
 def workspace(req: Request):
     with engine.connect() as conn:
         s = require(conn, req)
-        return compute("workspace", s["role"], visible(conn, s), s["expires"]-DAY, [])
+        result = compute("workspace", "engineer" if s["role"]=="admin" else s["role"], visible(conn, s), s["expires"]-DAY, [])
+        if s.get("account_name"):
+            result.update(role=s["role"],account=s["account_name"],deployments=[],rag=rag_enabled())
+        return result
 
 
 @app.post("/api/tickets", status_code=201)
 def create(body: Report, req: Request):
     with engine.begin() as conn:
         s = require(conn, req)
-        conn.execute(text("SELECT id FROM sessions WHERE id=:s FOR UPDATE"), {"s": s["id"]})
-        if conn.scalar(text("SELECT count(*) FROM tickets WHERE sid=:s"), {"s":s["id"]}) >= 75:
+        conn.execute(text("SELECT id FROM sessions WHERE id=:s FOR UPDATE"), {"s": workspace_id(s)})
+        if conn.scalar(text("SELECT count(*) FROM tickets WHERE sid=:s"), {"s":workspace_id(s)}) >= 75 and not s.get("account_name"):
             raise HTTPException(429, "Demo ticket limit reached.")
-        row = compute("ticket", "RH-"+uuid.uuid4().hex[:8], body.title, body.description, now(), "Demo "+s["role"])
-        insert(conn, s["id"], row)
+        row = compute("ticket", "RH-"+uuid.uuid4().hex[:8], body.title, body.description, now(), actor(s))
+        insert(conn, workspace_id(s), row)
         return {"id": row["id"]}
 
 
@@ -162,17 +179,27 @@ def create(body: Report, req: Request):
 def update(ticket_id: str, body: Action, req: Request):
     with engine.begin() as conn:
         s = require(conn, req)
-        conn.execute(text("SELECT id FROM sessions WHERE id=:s FOR UPDATE"), {"s":s["id"]})
+        conn.execute(text("SELECT id FROM sessions WHERE id=:s FOR UPDATE"), {"s":workspace_id(s)})
         rows = visible(conn, s)
         ticket = next((t for t in rows if t["id"] == ticket_id), None)
         if not ticket:
             raise HTTPException(404, "Ticket unavailable.")
         if ticket.pop("version") != body.version:
             raise HTTPException(409, "The ticket changed. Refresh and try again.")
-        changed = compute("mutate", ticket, body.model_dump(exclude_none=True), rows, s["role"], now())
+        changed = compute("mutate", ticket, body.model_dump(exclude_none=True), rows, s["role"], now(),actor(s))
         conn.execute(text("UPDATE tickets SET data=:d,version=version+1 WHERE id=:i AND sid=:s"),
-                     {"d": json.dumps(changed), "i": s["id"]+ticket_id, "s":s["id"]})
+                     {"d": json.dumps(changed), "i": workspace_id(s)+ticket_id, "s":workspace_id(s)})
         return {"id": ticket_id, "version": body.version+1}
+
+
+@app.get("/login", include_in_schema=False)
+def login_page():
+    return FileResponse(ROOT / "dist/client/account.html")
+
+
+@app.get("/", include_in_schema=False)
+def landing():
+    return FileResponse(ROOT / "dist/client/landing.html")
 
 
 @app.get("/demo", include_in_schema=False)

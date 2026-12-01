@@ -46,3 +46,29 @@ def test_postgres_employee(client):
     rows=client.get("/api/workspace").json()["tickets"]
     assert len(rows)==1
     assert client.post("/api/tickets/"+rows[0]["id"],json={"action":"assign","value":"Self","version":1}).status_code==403
+
+
+def test_team_roles_and_shared_reports(client):
+    import uuid
+    from backend.accounts import create_account
+    from backend.main import engine, now
+    from fastapi.testclient import TestClient
+    root="admin_"+uuid.uuid4().hex[:8]
+    employee="user_"+uuid.uuid4().hex[:8]
+    other="user_"+uuid.uuid4().hex[:8]
+    password=uuid.uuid4().hex
+    with engine.begin() as conn:
+        create_account(conn,root,password,"admin","test",now())
+    def signin(c,name):
+        return c.post("/api/login",json={"name":name,"password":password})
+    with TestClient(client.app,headers={"x-resolvehub":"1"}) as admin, TestClient(client.app,headers={"x-resolvehub":"1"}) as member:
+        assert signin(admin,root).status_code==200
+        for name in [employee,other]:
+            assert admin.post("/api/admin/accounts",json={"name":name,"password":password,"role":"employee"}).status_code==201
+        assert signin(member,employee).status_code==200
+        t=member.post("/api/tickets",json={"title":"VPN in team account","description":"VPN disconnects after login."}).json()["id"]
+        assert member.get("/api/admin/accounts").status_code==403
+        assert any(r["id"]==t for r in admin.get("/api/workspace").json()["tickets"])
+        member.post("/api/logout",json={})
+        assert signin(member,other).status_code==200
+        assert not any(r["id"]==t for r in member.get("/api/workspace").json()["tickets"])

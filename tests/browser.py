@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
-base=os.environ.get("TEST_BASE_URL","http://127.0.0.1:4173")
+base=os.environ.get("TEST_BASE_URL","http://127.0.0.1:4173/demo")
 out=Path("docs/screenshots")
 out.mkdir(exist_ok=True)
 with sync_playwright() as pw:
