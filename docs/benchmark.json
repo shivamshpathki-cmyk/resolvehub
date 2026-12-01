@@ -1,0 +1,9 @@
+{
+  "runtime": "v24.22.3",
+  "environment": "single process, in-memory SQLite adapter, no network",
+  "seeded_tickets": 7,
+  "warmup": 20,
+  "requests": 100,
+  "median_ms": 0.4797309999999868,
+  "p95_ms": 0.9274130000000014
+}

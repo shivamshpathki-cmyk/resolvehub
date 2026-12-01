@@ -72,3 +72,12 @@ def test_team_roles_and_shared_reports(client):
         member.post("/api/logout",json={})
         assert signin(member,other).status_code==200
         assert not any(r["id"]==t for r in member.get("/api/workspace").json()["tickets"])
+
+
+def test_postgres_article_revision(client):
+    client.post("/api/logout",json={})
+    client.post("/api/demo",json={})
+    article={"id":"KB-101","version":0,"title":"VPN test article","category":"Network","steps":["Connect a test device"]}
+    assert client.post("/api/articles",json=article).status_code==200
+    assert client.post("/api/articles",json=article).status_code==409
+    assert any(a["title"]==article["title"] for a in client.get("/api/workspace").json()["articles"])

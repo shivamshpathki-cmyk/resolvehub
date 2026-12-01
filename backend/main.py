@@ -70,6 +70,11 @@ def visible(conn, s):
     return [r for r in rows if s["role"] != "employee" or r["reporter"] == actor(s)]
 
 
+def articles(conn, s):
+    overrides=[json.loads(r[0]) for r in conn.execute(text("SELECT data FROM articles WHERE sid=:s"),{"s":workspace_id(s)})]
+    return compute("mergeArticles",overrides)
+
+
 def insert(conn, sid, record):
     conn.execute(text("INSERT INTO tickets(id,sid,version,data) VALUES (:id,:sid,1,:d)"),
                  {"id": sid + record["id"], "sid": sid, "d": json.dumps(record)})
@@ -158,9 +163,38 @@ def workspace(req: Request):
     with engine.connect() as conn:
         s = require(conn, req)
         result = compute("workspace", "engineer" if s["role"]=="admin" else s["role"], visible(conn, s), s["expires"]-DAY, [])
+        result["articles"]=articles(conn,s)
         if s.get("account_name"):
             result.update(role=s["role"],account=s["account_name"],deployments=[],rag=rag_enabled())
         return result
+
+
+class Article(BaseModel):
+    id: str | None = Field(None,max_length=64)
+    version:int=Field(ge=0)
+    title:str=Field(min_length=4,max_length=120)
+    category:str=Field(min_length=2,max_length=60)
+    steps:list[str]=Field(min_length=1,max_length=5)
+
+
+@app.post("/api/articles")
+def edit_article(body:Article,req:Request):
+    with engine.begin() as conn:
+        s=require(conn,req)
+        if s["role"]=="employee":
+            raise HTTPException(403,"Engineer access required.")
+        scope=workspace_id(s)
+        conn.execute(text("SELECT id FROM sessions WHERE id=:s FOR UPDATE"),{"s":scope})
+        records=articles(conn,s)
+        previous=next((a for a in records if a["id"]==body.id),None)
+        if body.id and not previous:
+            raise HTTPException(404,"Article unavailable.")
+        if not previous and len(records)>=35:
+            raise HTTPException(429,"Article limit reached.")
+        a=compute("reviseArticle",body.model_dump(),previous,actor(s),now())
+        conn.execute(text("INSERT INTO articles(key,sid,data,version) VALUES (:k,:s,:d,:v) ON CONFLICT(key) DO UPDATE SET data=excluded.data,version=excluded.version"),
+                     {"k":scope+a["id"],"s":scope,"d":json.dumps(a),"v":a["version"]})
+        return {"id":a["id"],"version":a["version"]}
 
 
 @app.post("/api/tickets", status_code=201)
@@ -171,6 +205,10 @@ def create(body: Report, req: Request):
         if conn.scalar(text("SELECT count(*) FROM tickets WHERE sid=:s"), {"s":workspace_id(s)}) >= 75 and not s.get("account_name"):
             raise HTTPException(429, "Demo ticket limit reached.")
         row = compute("ticket", "RH-"+uuid.uuid4().hex[:8], body.title, body.description, now(), actor(s))
+        source=next((a for a in articles(conn,s) if a["id"]==row["advice"]["source"]),None)
+        if source:
+            row["advice"]["steps"]=source["steps"]
+            row["checks"]=[{"label":label,"state":"Pending","note":""} for label in source["steps"]]
         insert(conn, workspace_id(s), row)
         return {"id": row["id"]}
 

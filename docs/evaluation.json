@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "text": "VPN tunnel drops",
+      "expected": "Network",
+      "priority": "Normal",
+      "source": "KB-101",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Network",
+        "service": "Remote access",
+        "priority": "Normal",
+        "source": "KB-101",
+        "evidence": "vpn",
+        "hypothesis": "Investigate the symptoms using KB-101. The root cause is unconfirmed.",
+        "steps": [
+          "Reconnect from a second network",
+          "Confirm access to an internal resource"
+        ]
+      }
+    },
+    {
+      "text": "All users see HTTP 500",
+      "expected": "Application",
+      "priority": "High",
+      "source": "KB-102",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Application",
+        "service": "Checkout API",
+        "priority": "High",
+        "source": "KB-102",
+        "evidence": "500",
+        "hypothesis": "Investigate the symptoms using KB-102. The root cause is unconfirmed.",
+        "steps": [
+          "Repeat the failed request in staging",
+          "Confirm the expected response and review logs"
+        ]
+      }
+    },
+    {
+      "text": "Cannot use tab key",
+      "expected": "Accessibility",
+      "priority": "Normal",
+      "source": "KB-103",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Accessibility",
+        "service": "Agent portal",
+        "priority": "Normal",
+        "source": "KB-103",
+        "evidence": "tab key",
+        "hypothesis": "Investigate the symptoms using KB-103. The root cause is unconfirmed.",
+        "steps": [
+          "Navigate the workflow using only the keyboard",
+          "Confirm focus returns after closing the dialog"
+        ]
+      }
+    },
+    {
+      "text": "Mail stops for all users",
+      "expected": "Unclassified",
+      "priority": "High",
+      "source": null,
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Unclassified",
+        "service": "Unassigned service",
+        "priority": "High",
+        "source": null,
+        "evidence": null,
+        "hypothesis": "Insufficient evidence. Request manual investigation.",
+        "steps": [
+          "Reproduce the reported symptom",
+          "Verify recovery with the reporter"
+        ]
+      }
+    },
+    {
+      "text": "Database migration stalls",
+      "expected": "Database",
+      "priority": "Normal",
+      "source": "KB-107",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Database",
+        "service": "Data platform",
+        "priority": "Normal",
+        "source": "KB-107",
+        "evidence": "database",
+        "hypothesis": "Investigate the symptoms using KB-107. The root cause is unconfirmed.",
+        "steps": [
+          "Check migration state in staging",
+          "Run a read and write test"
+        ]
+      }
+    },
+    {
+      "text": "Mailbox delay",
+      "expected": "Email",
+      "priority": "Normal",
+      "source": "KB-105",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Email",
+        "service": "Mail service",
+        "priority": "Normal",
+        "source": "KB-105",
+        "evidence": "mailbox",
+        "hypothesis": "Investigate the symptoms using KB-105. The root cause is unconfirmed.",
+        "steps": [
+          "Send a test message",
+          "Confirm delivery in the recipient mailbox"
+        ]
+      }
+    },
+    {
+      "text": "Laptop screen flickers",
+      "expected": "Hardware",
+      "priority": "Normal",
+      "source": "KB-106",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Unclassified",
+        "service": "Unassigned service",
+        "priority": "Normal",
+        "source": null,
+        "evidence": null,
+        "hypothesis": "Insufficient evidence. Request manual investigation.",
+        "steps": [
+          "Reproduce the reported symptom",
+          "Verify recovery with the reporter"
+        ]
+      }
+    },
+    {
+      "text": "Mystery message",
+      "expected": "Unclassified",
+      "priority": "Normal",
+      "source": null,
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Unclassified",
+        "service": "Unassigned service",
+        "priority": "Normal",
+        "source": null,
+        "evidence": null,
+        "hypothesis": "Insufficient evidence. Request manual investigation.",
+        "steps": [
+          "Reproduce the reported symptom",
+          "Verify recovery with the reporter"
+        ]
+      }
+    },
+    {
+      "text": "Keyboard focus lost",
+      "expected": "Accessibility",
+      "priority": "Normal",
+      "source": "KB-103",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Accessibility",
+        "service": "Agent portal",
+        "priority": "Normal",
+        "source": "KB-103",
+        "evidence": "keyboard",
+        "hypothesis": "Investigate the symptoms using KB-103. The root cause is unconfirmed.",
+        "steps": [
+          "Navigate the workflow using only the keyboard",
+          "Confirm focus returns after closing the dialog"
+        ]
+      }
+    },
+    {
+      "text": "VPN outage",
+      "expected": "Network",
+      "priority": "High",
+      "source": "KB-101",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Network",
+        "service": "Remote access",
+        "priority": "High",
+        "source": "KB-101",
+        "evidence": "vpn",
+        "hypothesis": "Investigate the symptoms using KB-101. The root cause is unconfirmed.",
+        "steps": [
+          "Reconnect from a second network",
+          "Confirm access to an internal resource"
+        ]
+      }
+    },
+    {
+      "text": "Login loop",
+      "expected": "Identity",
+      "priority": "Normal",
+      "source": "KB-104",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Identity",
+        "service": "Identity service",
+        "priority": "Normal",
+        "source": "KB-104",
+        "evidence": "login",
+        "hypothesis": "Investigate the symptoms using KB-104. The root cause is unconfirmed.",
+        "steps": [
+          "Test a fresh sign-in",
+          "Verify access to the expected resource"
+        ]
+      }
+    },
+    {
+      "text": "Orders time out",
+      "expected": "Application",
+      "priority": "Normal",
+      "source": "KB-102",
+      "actual": {
+        "mode": "Rule-based · v1",
+        "category": "Unclassified",
+        "service": "Unassigned service",
+        "priority": "Normal",
+        "source": null,
+        "evidence": null,
+        "hypothesis": "Insufficient evidence. Request manual investigation.",
+        "steps": [
+          "Reproduce the reported symptom",
+          "Verify recovery with the reporter"
+        ]
+      }
+    }
+  ],
+  "perClass": [
+    {
+      "label": "Network",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "Application",
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666
+    },
+    {
+      "label": "Accessibility",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "Unclassified",
+      "precision": 0.5,
+      "recall": 1,
+      "f1": 0.6666666666666666
+    },
+    {
+      "label": "Database",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "Email",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "Hardware",
+      "precision": 0,
+      "recall": 0,
+      "f1": 0
+    },
+    {
+      "label": "Identity",
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  ],
+  "correct": 10,
+  "priorityCorrect": 12,
+  "retrievalCorrect": 10
+}

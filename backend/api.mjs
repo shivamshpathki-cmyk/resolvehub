@@ -1,4 +1,5 @@
 import {seed,ticket,mutate,Problem,clean,catalog,releases,evaluate,related} from './domain.mjs';
+import {mergeArticles,reviseArticle} from './articles.mjs';
 import {repositoryActivity} from './github.mjs';
 const day=86400000;
 const json=(data,status=200,headers={})=>Response.json(data,{status,headers:{'cache-control':'no-store',...headers}});
@@ -41,15 +42,33 @@ export async function api(req,env){
  if(p==='/api/github/activity'&&!post){if(session.role!=='engineer')throw new Problem(403,'Engineer access required.');return json(await repositoryActivity())}
  if(p==='/api/logout'&&post){await db.prepare('DELETE FROM sessions WHERE id=?').bind(sid).run();return json({ended:true},200,{'set-cookie':'rh=; Max-Age=0; Path=/; HttpOnly; SameSite=Strict'})}
  const records=(await db.prepare('SELECT data,version FROM tickets WHERE sid=? ORDER BY id').bind(sid).all()).results.map(r=>({...JSON.parse(r.data),version:r.version}));
+ const articles=mergeArticles((await db.prepare('SELECT data FROM articles WHERE sid=?').bind(sid).all()).results.map(r=>JSON.parse(r.data)));
  const visible=records.filter(t=>session.role==='engineer'||t.reporter==='Demo employee');
- if(p==='/api/workspace'&&!post){let history=session.role==='engineer'?(await db.prepare('SELECT data FROM releases ORDER BY id DESC LIMIT 25').all()).results.map(r=>JSON.parse(r.data)):[];return json({role:session.role,tickets:visible.sort((a,b)=>b.created-a.created).map(t=>({...t,related:related(t,visible)})),articles:catalog,deployments:session.role==='engineer'?[...releases(session.expires-day),...history]:[],evaluation:session.role==='engineer'?evaluate():null})}
+ if(p==='/api/workspace'&&!post){let history=session.role==='engineer'?(await db.prepare('SELECT data FROM releases ORDER BY id DESC LIMIT 25').all()).results.map(r=>JSON.parse(r.data)):[];return json({role:session.role,tickets:visible.sort((a,b)=>b.created-a.created).map(t=>({...t,related:related(t,visible)})),articles,deployments:session.role==='engineer'?[...releases(session.expires-day),...history]:[],evaluation:session.role==='engineer'?evaluate():null})}
+ if(p==='/api/articles'&&post){
+ if(session.role!=='engineer')throw new Problem(403,'Engineer access required.');
+ const v=await input(req),previous=v.id?articles.find(a=>a.id===v.id):null;
+ if(v.id&&!previous)throw new Problem(404,'Article unavailable.');
+ if(!previous&&articles.length>=35)throw new Problem(429,'Article limit reached.');
+ const article=reviseArticle(v,previous,'Demo engineer',now);
+ const result=await db.prepare('INSERT INTO articles(key,sid,data,version) VALUES (?,?,?,?) ON CONFLICT(key) DO UPDATE SET data=excluded.data,version=excluded.version WHERE articles.version=?').bind(sid+article.id,sid,JSON.stringify(article),article.version,v.version).run();
+ if(!result.meta.changes)throw new Problem(409,'Article changed.');
+ return json({id:article.id,version:article.version});
+ }
  if(p==='/api/tickets'&&post){if(records.length>=75)throw new Problem(429,'Demo ticket limit reached.');
  const v=await input(req),t=ticket('RH-'+crypto.randomUUID().slice(0,8),clean(v.title,4,120),clean(v.description,8,1400),now,session.role==='employee'?'Demo employee':'Demo engineer');
+ const source=articles.find(a=>a.id===t.advice.source);if(source){t.advice.steps=source.steps;t.checks=source.steps.map(label=>({label,state:'Pending',note:''}))}
  await db.prepare('INSERT INTO tickets(id,sid,version,data) VALUES (?,?,1,?)').bind(sid+t.id,sid,JSON.stringify(t)).run();return json({id:t.id},201)}
  if(p.startsWith('/api/tickets/')&&post){const id=decodeURIComponent(p.slice(13)),t=visible.find(t=>t.id===id);if(!t)throw new Problem(404,'Ticket unavailable.');
  const cmd=await input(req);if(cmd.version!==t.version)throw new Problem(409,'The ticket changed. Refresh and try again.');
  const version=t.version;delete t.version;mutate(t,cmd,visible,session.role,now);
- const result=await db.prepare('UPDATE tickets SET data=?,version=version+1 WHERE id=? AND sid=? AND version=?').bind(JSON.stringify(t),sid+id,sid,version).run();
+ let sql='UPDATE tickets SET data=?,version=version+1 WHERE id=? AND sid=? AND version=?';
+ const params=[JSON.stringify(t),sid+id,sid,version];
+ if(cmd.action==='group'&&cmd.value){
+ sql+=" AND EXISTS (SELECT 1 FROM tickets AS parent WHERE parent.id=? AND json_extract(parent.data,'$.group') IS NULL) AND NOT EXISTS (SELECT 1 FROM tickets AS child WHERE child.sid=? AND json_extract(child.data,'$.group')=?)";
+ params.push(sid+cmd.value,sid,id);
+ }
+ const result=await db.prepare(sql).bind(...params).run();
  if(!result.meta.changes)throw new Problem(409,'The ticket changed. Refresh and try again.');return json({id,version:version+1})}
  return json({error:'Unknown endpoint.'},404)
  }catch(e){if(!(e instanceof Problem))console.error(JSON.stringify({event:'request_error',type:e.name}));return json({error:e instanceof Problem?e.message:'Service temporarily unavailable.'},e.status||503)}

@@ -4,7 +4,18 @@ import {readFileSync,readdirSync} from 'node:fs';
 import worker from '../dist/server/index.js';
 export function localDB(path=':memory:'){
  const db=new DatabaseSync(path);db.exec('PRAGMA foreign_keys=ON');
- if(!db.prepare("SELECT name FROM sqlite_master WHERE name='tickets'").get())for(const f of readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(readFileSync('drizzle/'+f,'utf8'));
+ db.exec('CREATE TABLE IF NOT EXISTS local_migrations(name TEXT PRIMARY KEY)');
+ const migrations=readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort();
+ for(const name of migrations){
+   if(db.prepare('SELECT name FROM local_migrations WHERE name=?').get(name))continue;
+   db.exec('BEGIN');
+   try{
+     const legacy=name===migrations[0]&&db.prepare("SELECT name FROM sqlite_master WHERE name='tickets'").get();
+     if(!legacy)db.exec(readFileSync('drizzle/'+name,'utf8'));
+     db.prepare('INSERT INTO local_migrations VALUES (?)').run(name);
+     db.exec('COMMIT');
+   }catch(error){db.exec('ROLLBACK');throw error}
+ }
  function prepare(sql,args=[]){const s=db.prepare(sql);return {bind:(...a)=>prepare(sql,a),first:()=>s.get(...args),all:()=>({results:s.all(...args)}),run:()=>({meta:{changes:s.run(...args).changes}})}}
  return {prepare,batch(stmts){db.exec('BEGIN');try{for(const s of stmts)s.run();db.exec('COMMIT')}catch(e){db.exec('ROLLBACK');throw e}}};
 }

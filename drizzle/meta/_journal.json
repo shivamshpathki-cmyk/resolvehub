@@ -8,6 +8,13 @@
       "when": 1796147599948,
       "tag": "0000_high_wendell_rand",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796148825660,
+      "tag": "0001_heavy_valkyrie",
+      "breakpoints": true
     }
   ]
 }
