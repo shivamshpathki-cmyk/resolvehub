@@ -242,7 +242,7 @@ def landing():
 
 @app.get("/demo", include_in_schema=False)
 def recruit():
-    return FileResponse(ROOT / "dist/client/index.html")
+    return FileResponse(ROOT / "dist/client/demo.html")
 
 
 app.mount("/", StaticFiles(directory=ROOT / "dist/client", html=True), name="frontend")

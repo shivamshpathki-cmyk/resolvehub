@@ -7,3 +7,9 @@ test('report grouping needs service and time window',()=>{let r=rows();assert.eq
 test('misses are visible in the offline fixture',()=>{const r=evaluate();assert.ok(r.correct<r.results.length);assert.ok(r.perClass.length>1)});
 test('resolution requires evidence, failed checks block, reopening clears checks',()=>{const t=rows()[2];assert.throws(()=>change(t,'status','Resolved','Done'));change(t,'check','Fail','Focus still stuck',0);assert.throws(()=>change(t,'status','Resolved','Done'));t.checks.forEach((c,i)=>change(t,'check','Pass','Verified using keyboard',i));change(t,'status','Resolved','Passed both tests');change(t,'status','Reopened');assert.ok(t.checks.every(c=>c.state==='Pending'));assert.ok(t.events.some(e=>e.note.includes('Passed both tests')))});
 test('employee cannot approve QA',()=>{let t=rows()[0];assert.throws(()=>mutate(t,{action:'check'},[t],'employee',0),e=>e.status===403)});
+
+test('published root and demo static assets match their route content',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ assert.equal(await readFile('dist/client/index.html','utf8'),await readFile('frontend/landing.html','utf8'));
+ assert.equal(await readFile('dist/client/demo.html','utf8'),await readFile('frontend/index.html','utf8'));
+});
